@@ -1,4 +1,4 @@
-# Vanchor-NG firmware
+# Vanchor-NG ARDUINO firmware - Recommended to use Pico Firmware instead in Vanchor-PCB project
 
 > [!IMPORTANT]
 > **New builds: use the Pico firmware instead.** One Raspberry Pi Pico 2 /

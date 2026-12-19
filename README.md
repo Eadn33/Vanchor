@@ -5,7 +5,7 @@
 # Vanchor-NG
 
 > **v1.0-alpha** — the start of a new major version. Vanchor-NG is a ground-up,
-> software-first rewrite that **replaces the original [Vanchor](https://github.com/AlexAsplund/Vanchor) (0.1-alpha)**.
+> software-first rewrite that **replaces the original Vanchor (0.1-alpha)**.
 
 ## What it is
 
@@ -78,15 +78,18 @@ control in the Anchor panel — switchable live without re-dropping the anchor:
 ## Hardware — the boat build
 
 Vanchor-NG runs on any single-board computer that can reach a motor + steering
-driver over serial/GPIO — wire it up however suits your boat. If you'd rather
+driver over serial/GPIO — wire it up however suits your boat. There are instructions and a simple wiring
+diagram available in the vanchor-pcb project discussed below if you choose not to use the printed circuit board .
+
+If you'd rather
 not design that part yourself, the companion
 **[vanchor-pcb](https://github.com/AlexAsplund/vanchor-pcb)** project is an
 easy, ready-made option: an open-hardware carrier board (~$41, 12 V,
-125 × 95 mm) that drops an **Orange Pi Zero 3** (or a Raspberry Pi) running
+125 × 95 mm) that drops an **Orange Pi Zero 3** (or a Raspberry Pi 4 or 5 or even Zero 2 W) running
 Vanchor-NG next to a **Raspberry Pi Pico 2** real-time motor controller, with
 an on-board servo bridge, a cabled trolling-motor **thrust-driver board**,
 headers for the **HWT901B** compass/IMU and GPS, and an optional
-**NMEA 2000 / CAN** provision. The Pico holds the **hardware deadman** — it
+**NMEA 2000 / CAN** provision. The Pico 2 holds the **hardware deadman** — it
 ramps the motor to neutral if Vanchor-NG stops talking, so STOP survives a
 computer crash. It's just one convenient way to build the helm, not a
 requirement — and nothing here is needed to *try* Vanchor-NG, which is
@@ -276,11 +279,13 @@ serves the app directly to your phone.
 ## Quick start
 
 **On a boat Pi:** flash the ready-made SD image — see [docs/deploy-pi.md](docs/deploy-pi.md).
-Paste the URL below into Raspberry Pi Imager (OS → "Use custom → Provide URL"):
+
+Find the latest image here 
 
 ```
-https://github.com/AlexAsplund/Vanchor/releases/latest/download/os_list.json
+https://github.com/AlexAsplund/Vanchor/releases
 ```
+Extract the image and use Raspberry Pi Imager to flash to Micro SD Card
 
 **On a laptop / dev machine:**
 

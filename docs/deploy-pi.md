@@ -36,6 +36,7 @@ Pi's UART):
 > (same protocol, same `motor_port` config — the Pi cannot tell the
 > difference). The Arduino description remains valid for existing boats.
 
+NOTE ABOVE REGARDING PREFERRED CONTROLLER, FOLLOWING REFERENCES TO ARDUINO WOULD THEN NOT APPLY 
 The Pi does **not** drive high current directly. It sends a normalized
 `MotorCommand` (`thrust ∈ [-1,1]`, `steering ∈ [-1,1]`) over serial to the
 Arduino firmware in [`firmware/`](../firmware/README.md), which turns it into
@@ -71,7 +72,7 @@ baud, mapping, feedback) is in [`docs/firmware.md`](firmware.md).
 
 If you'd rather not design the helm wiring, the companion
 [vanchor-pcb](https://github.com/AlexAsplund/vanchor-pcb) is an open-hardware
-carrier (Orange Pi Zero 3 / Raspberry Pi + a Pi Pico 2 real-time motor
+carrier (Orange Pi Zero 3 OR Raspberry Pi 4, 5, or Zero 2W AND a Pi Pico 2 real-time motor
 controller, servo bridge, thrust-driver board, HWT901B + GPS headers). It is
 **prototype-stage** — review it before ordering. It is not required; any Pi +
 the Arduino firmware works.
@@ -102,11 +103,19 @@ Settings.
 ### Flash with Raspberry Pi Imager
 
 1. Open [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (≥ v1.8).
-2. Click **Add Options → Content Repository → Custom URL**, paste:
+2a. Click **Add Options → Content Repository → Custom URL**, paste:
    ```
    https://github.com/AlexAsplund/Vanchor/releases/latest/download/os_list.json
    ```
    Select **Vanchor-NG** from the list.
+
+   
+OR 2b. If link above does not work, instead find latest image here
+
+    https://github.com/AlexAsplund/Vanchor/releases
+
+    Extract the image from image_202X-XX-XX-vanchor-lite.img.xz 
+
 3. *(Optional)* Customize or click "Skip Customization".
 4. Select your 16 GB (or larger) SD card and flash.
 
@@ -195,7 +204,7 @@ File a GitHub issue for any failing box.
 ### Sideload updates (recommended — no Pi internet required)
 
 On your phone or laptop:
-1. Go to **[GitHub Releases](https://github.com/AlexAsplund/Vanchor/releases/latest)**
+1. Go to **[GitHub Releases](https://github.com/AlexAsplund/Vanchor/releases)**
    and download `vanchor-update-<version>.bundle.tar`.
 2. In the Vanchor UI → Settings → **System & updates** → "Sideload update bundle"
    → upload the bundle.

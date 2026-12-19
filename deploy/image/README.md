@@ -1,5 +1,7 @@
 # Vanchor-NG SD image builder
 
+See docs/deploy-pi.md for instructions on using prebuilt images.
+
 Builds a flashable Raspberry Pi SD image (`.img.xz`) containing:
 
 - Raspberry Pi OS Lite arm64 (Bookworm) — stages 0–2 of pi-gen
